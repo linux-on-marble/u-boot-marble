@@ -2331,6 +2331,22 @@ static int ufs_post_bind(struct udevice *dev)
 	return device_bind_driver(dev, "ufs_scsi", "ufs_scsi", NULL);
 }
 
+int ufs_get_boot_lun(struct udevice *ufs_dev, u32 *lun)
+{
+	struct ufs_hba *hba = dev_get_uclass_priv(ufs_dev);
+
+	return ufshcd_query_attr_retry(hba, UPIU_QUERY_OPCODE_READ_ATTR,
+				       QUERY_ATTR_IDN_BOOT_LU_EN, 0, 0, lun);
+}
+
+int ufs_set_boot_lun(struct udevice *ufs_dev, u32 lun)
+{
+	struct ufs_hba *hba = dev_get_uclass_priv(ufs_dev);
+
+	return ufshcd_query_attr_retry(hba, UPIU_QUERY_OPCODE_WRITE_ATTR,
+				       QUERY_ATTR_IDN_BOOT_LU_EN, 0, 0, &lun);
+}
+
 UCLASS_DRIVER(ufs) = {
 	.id			= UCLASS_UFS,
 	.name			= "ufs",

@@ -70,6 +70,15 @@ config QCOM_PREFER_PREVBL_MEMORY
 	  phone (e.g. 8, 12 and 16 GiB). The built-in /memory node is used as a
 	  fallback when ABL does not provide one.
 
+config CMD_QCOM_ABSLOT
+	bool "abslot - switch the A/B slot booted by ABL"
+	depends on CMDLINE && SCSI && UFS && EFI_PARTITION
+	help
+	  Add the "abslot" command, which shows and changes the A/B slot that
+	  the Qualcomm Android bootloader (ABL) boots, the same way as
+	  "fastboot set_active" does: it rewrites the slot attributes and type
+	  GUIDs in the GPTs of the UFS LUNs and switches the UFS boot LU.
+
 choice
 	prompt "Qualcomm boot0.h workaround"
 	optional
